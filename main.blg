@@ -1,0 +1,18 @@
+[0] Config.pm:328> INFO - This is Biber 2.21
+[1] Config.pm:331> INFO - Logfile is 'main.blg'
+[382] biber-MSWIN64:342> INFO - === 
+[531] Biber.pm:421> INFO - Reading 'main.bcf'
+[934] Biber.pm:1002> INFO - Found 8 citekeys in bib section 0
+[985] Biber.pm:4487> INFO - Processing section 0
+[1024] Biber.pm:4678> INFO - Looking for bibtex file 'bibliografia.bib' for section 0
+[1234] bibtex.pm:1713> INFO - LaTeX decoding ...
+[1302] bibtex.pm:1519> INFO - Found BibTeX data source 'bibliografia.bib'
+[1492] Utils.pm:479> ERROR - Name "Nguyen, V.S., Nguyen, A.V., K.F.U Ahmed, S. Asawasamrit" has too many commas, skipping entry 'nguyen2009'
+[1553] UCollate.pm:68> INFO - Overriding locale 'es-ES' defaults 'normalization = NFD' with 'normalization = prenormalized'
+[1554] UCollate.pm:68> INFO - Overriding locale 'es-ES' defaults 'variable = shifted' with 'variable = non-ignorable'
+[1554] Biber.pm:4307> INFO - Sorting list 'none/global//global/global/global' of type 'entry' with template 'none' and locale 'es-ES'
+[1584] bbl.pm:676> INFO - Writing 'main.bbl' with encoding 'UTF-8'
+[1594] bbl.pm:779> INFO - Output to main.bbl
+[1597] Biber.pm:132> WARN - Entry with key 'nguyen2009' in section '0' is cited and found but not created (likely due to sourcemap)
+[1597] Biber.pm:134> INFO - WARNINGS: 1
+[1597] Biber.pm:137> INFO - ERRORS: 1

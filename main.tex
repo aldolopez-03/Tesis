@@ -1,0 +1,593 @@
+\documentclass[12pt,oneside]{book}
+\setlength{\columnsep}{1cm}
+\setlength{\parskip}{1ex plus 0.5ex}
+\usepackage[a4paper,top=2.54cm,bottom=2.54cm,left=2.54cm,right=2.54cm,marginparwidth=1.75cm]{geometry}
+\setlength{\parindent}{.5 cm}  
+\usepackage{latexsym,url,colortbl,amsmath,amssymb,amsfonts,amsthm,mdframed,fancyhdr,lastpage}
+
+
+\usepackage{paralist,etoolbox,enumerate,mathrsfs}
+
+\usepackage[dvipsnames]{xcolor}
+\pagestyle{fancy}\fancyhf{}
+\fancyfoot[C]{\thepage}
+\renewcommand{\headrulewidth}{0pt}
+\usepackage[utf8]{inputenc}
+\usepackage[spanish]{babel}
+
+\usepackage{csquotes}
+
+
+\usepackage[backend=biber,style=numeric,sorting=none,language=spanish]{biblatex}
+\addbibresource{bibliografia.bib}
+
+\spanishdecimal{.}
+\pretolerance=2000
+\tolerance=3000
+\usepackage[pdftex]{graphicx}
+\usepackage{hyperref}
+\usepackage{amsmath}
+\usepackage{amsthm}
+\counterwithin*{equation}{section}
+\counterwithin*{equation}{subsection}
+\renewcommand\theequation{\ifnumgreater{\value{subsection}}{0}{\thesubsection.}{\thesection.}\arabic{equation}}%
+
+\usepackage{colortbl}
+\usepackage{booktabs}
+\usepackage{array, multirow, multicol}
+\usepackage{changepage}
+
+%-------------------------------
+% Definición de entornos numerados
+%-------------------------------
+\newtheorem{definicion}{Definición}[section] % contador por sección
+\newtheorem{teorema}[definicion]{Teorema}   % comparte contador con Definición
+\newtheorem{lema}[definicion]{Lema}         % comparte contador también
+\newtheorem{ejemplo}[definicion]{Ejemplo}
+\newtheorem{proposicion}[definicion]{Proposición}
+%-------------------------------
+
+
+\begin{document}
+
+\begin{titlepage}
+	
+	
+        \begin{center}
+        \Huge{ UNIVERSIDAD DE GUADALAJARA\\}
+        \vspace{.4 cm}
+        \LARGE {Centro Universitario de Ciencias Exactas e Ingenierías \\}
+        \vspace{.4 cm}
+        \LARGE{División de Ciencias Básicas\\}
+        \vspace{1 cm}
+		\includegraphics[scale = .08]{escudo.png}\\
+        \vspace{1 cm}
+         \LARGE{Generalizaciones de la noción de ideal primo}\\
+        \vspace{1 cm}
+        {\normalsize Tesis\\
+        que para obtener el título de\\}
+        \vspace{.1 cm}
+         {\Large Matemático(a) \\}
+         \vspace{.2 cm}
+         {\normalsize presenta\\}
+        \vspace{.4 cm}
+         {\large LÓPEZ LÓPEZ ALDO FRANCISCO\\}
+         \vspace{2 cm}
+        {\normalsize Director: Luis Ángel Zaldívar Corichi \\} 
+        {\normalsize Asesor: Mauricio Gabriel Medina Bárcenas}   
+        \end{center}
+        \vspace{1.5 cm}
+	    \hfill{Guadalajara, Jal., mes año}
+\end{titlepage}
+
+\begin{center}
+    \Huge{Documento: }
+    
+    \bigskip
+    
+    \LARGE{Resultado de modalidad
+    
+    y 
+    
+    opción de titulación}
+
+\end{center}
+\thispagestyle{empty}
+\newpage
+
+\begin{center}
+    \Huge{Documento: }
+    
+    \bigskip
+    
+    \LARGE{Comprobante académico}
+
+\end{center}
+\thispagestyle{empty}
+\newpage
+
+\begin{center}
+    \Huge{Documento: }
+    
+    \bigskip
+    
+    \LARGE{Aprobación de impresión de la tesis}
+
+\end{center}
+\thispagestyle{empty}
+\newpage
+
+\chapter*{Dedicatoria (opcional)}
+\addcontentsline{toc}{chapter}{Dedicatoria (opcional)}
+\pagenumbering{Roman}
+
+%-----------------------new page----------------------------
+
+\chapter*{Agradecimientos (opcional)}
+\addcontentsline{toc}{chapter}{Agradecimientos (opcional)}
+
+%-----------------------new page----------------------------
+
+\tableofcontents
+
+\newpage
+
+\listoffigures
+
+\newpage
+
+\renewcommand{\listtablename}{Índice de tablas}
+\listoftables
+
+%-----------------------new page----------------------------
+
+\chapter*{Introducción}
+\addcontentsline{toc}{chapter}{Introducción}
+\pagenumbering{arabic}
+\small{Una de las ramas de las matemáticas más antiguas e interesantes es la \textbf{teoría de números}, cuyo desarrollo comenzó alrededor del año 300 a.C. de la mano de Euclides en su obra \textit{Los elementos}. En el tomo VII, de la obra de Euclides, aparece por primera vez el concepto de \textbf{número primo}, el cual se define como: "\textit{un número medido por una sola unidad}", lo cual significa que los únicos números que lo dividen es el uno y sí mismo. Posteriormente, hacia el año 300 d.C., Diofanto en su obra \textit{Aritmética}, introdujo bases que sirvieron para que se desarrollará \textbf{la teoría de grupos}, donde aparece el concepto de grupo. Un grupo es un conjunto con una operación binaria entre sus elementos que cumple las propiedades de cerradura, asociatividad, la existencia de un elemento neutro e inversos \cite{Dorronsoro1996}. El desarrollo de la teoría de grupos condujo más tarde al de la \textbf{teoría de anillos}. Esta última se puede estudiar desde dos enfoques diferentes:  los anillos conmutativos y los no conmutativos. Ambos conceptos se introdujeron a principios del siglo XIX, pero no fue sino hasta la tercera década del siglo XX, cuando hubo su mayor desarrollo \cite{Kleiner2007}. En este contexto, podemos definir un anillo como un conjunto no vacío con dos operaciones, comúnmente denominadas suma y producto, que cumple ciertas propiedades algebraicas, como que se forma un grupo abeliano con la suma, que es un monoide con la multiplicación, y que ambas operaciones cumplen ciertas propiedades distributivas \cite{Zaldivar2022}.\\
+A medida que la teoría de anillos avanzó, se desarrolló la \textbf{teoría de ideales}, introducida por Kummer y Dedekind a finales del siglo XIX \cite{Kleiner2007}. Un ideal se puede definir como un subconjunto $I$ de un anillo $R$, no necesariamente conmutativo, que con la operación suma es un grupo, y según se comporte con el producto, se puede dividir en tres diferentes tipos: Los bilaterales, los izquierdos y los derechos, los cuales se diferencian según se comporten con la multiplicación. Un ideal izquierdo, cumple que $r \cdot x \in I $ para cualquier elemento $r \in R$ y $x \in I$, mientras que uno derecho cumple que $x \cdot r \in I$, y para un ideal bilateral se cumplen ambas condiciones. \\
+Después se desarrolló el concepto de \textbf{ideal primo}. En un anillo conmutativo $R$, un ideal $P$ de $R$, se dice que es primo, si se cumple que cuando $a \cdot b \in P$, entonces pasa que $a\in P$ o $b \in P$ \cite{Zaldivar2022}. Y de manera general, un ideal $P$, es primo si, para cualquier par de ideales $I$ y $J$ de $R$, tal que $IJ \leq P$, implica que $I \leq P$ o $J \leq P$ \parencite{Medina2016}. Decadas después, a principios del siglo XX, matemáticos como Noether, Fraenkel y Artin introdujeron y desarrollaron ideas fundamentales del álgebra abstracta, entre ellas el concepto de \textbf{módulos} \cite{Kleiner2007}. Un $R$-módulo izquierdo es un grupo abeliano $M$, que con un anillo 
+$R$ y una acción cumple con ciertas propiedades en especifico. \\
+
+Con el desarrollo de la teoría de módulos, se llegó a establecer una relación entre módulos y anillos, pues un anillo se puede ver como un $R$-módulo sobre sí mismo. Con esta relación entre módulos y anillos, se fueron desarrollando conceptos que trataban de generalizar el concepto de ideal primo de anillos a módulos, lo cual hizo que muchos autores, al querer generalizar aquel concepto generarán distintas definiciones de lo que consideraban un submódulo primo, dependiendo del enfoque para el cual era requerido, pero estas definiciones tienen la propiedad de que al restringirlas a anillos, resultaban  coincidir. Es de interés estudiar estas definiciones y sus posibles diferencias y similitudes entre cada una. \\
+
+El \textbf{objetivo principal} de este trabajo es estudiar y comparar las distintas definiciones que generalizan el concepto de ideal primo vistos como submódulos primos, explorando sus propiedades y analizando las posibles conexiones entre ellas. De tal manera que se analice las características teóricas y estructurales de cada definición de submódulo primo, y se comparen entre sí, esto con el fin de identificar sus similitudes, diferencias y posibles relaciones y/o restricciones. Por último, para ilustrar, se presentan ejemplos que muestran las diferencias entre cada definición.\\
+La tesis se desarrolla en tres capítulos, cada uno orientado a cumplir con ciertos objetivos en específico. \\
+En el \textbf{capitulo 1}, se encuentran  los conceptos fundamentales de la teoría de anillos y módulos, tales como anillos conmutativos, ideales (izquierdos, derechos y bilaterales), y  estructuras de módulos, entre otros. Lo cual  proporciona una base conceptual sólida para los siguientes capítulos.  \\
+En el \textbf{capitulo 2}, se tiene la recopilación y el análisis de las distintas definiciones de lo que se conoce como submódulo primo. Así como todas sus  propiedades, posibles diferencias y similitudes que comparten entre sí y las restricciones que tenga cada una. \\
+En el \textbf{capitulo 3}, se presentan ejemplos para ilustrar cuáles cumplen con las propiedades de cada definición de submódulo primo, cuáles no cumplen y el por qué. \\
+Este trabajo puede ser de gran utilidad para aquellos estudiantes que apenas estén adentrándose en el fabuloso mundo del álgebra no conmutativa, por lo que su principal aplicación se encuentra en el ámbito educativo. 
+}
+
+%-----------------------new page----------------------------
+
+\chapter{Preliminares}
+\section{Anillos}
+
+En esta sección se introducen algunos conceptos y resultados relacionados con la teoría de anillos, los cuales serán de gran utilidad para las siguientes secciones. La información de esta sección fue consultada en la siguiente referencia bibliográfica \cite{Zaldivar2022}. \\
+\begin{definicion}
+	Un \textit{anillo}, denotado por $R$, es un conjunto no vacío con dos operaciones binarias, comúnmente denominadas suma $(+)$ y producto $(\cdot)$,\\
+	\[
+	+: R \times R \rightarrow R \qquad \cdot: R\times R \rightarrow R
+	\]  
+	que cumplen las siguientes propiedades:
+	\begin{enumerate}
+		\item El anillo con la suma  $(R, +)$, forman un grupo abeliano, es decir, la operación $(+)$ es asociativa, conmutativa, tiene neutro aditivo, que será denotado por $0 \in R$, y cada elemento $r\in R$ tiene inverso aditivo, y será denotado $-r \in R$.
+		\item El producto $(\cdot)$ es asociativo, es decir, se cumple que:  $a\cdot(b\cdot c) = (a\cdot b)\cdot c \;,\; \forall a,b,c \in R$
+		\item La suma y el producto, $(\, + \, ,\, \cdot\,)$ , cumplen las siguientes propiedades distributivas: 
+		
+		\begin{enumerate}[   \roman*.]
+			\item $a \cdot (b+c)=a\cdot b + a\cdot c \quad \forall a,b,c \in R$
+			\item $(a+b)\cdot c = a\cdot c + b\cdot c $
+		\end{enumerate}
+		
+		
+	\end{enumerate}
+\end{definicion} 
+
+Si un anillo con sus dos operaciones, denotado así $(R,+,\cdot)$, cumple que existe un elemento $1\in R$ tal que $1\cdot r = r\cdot 1 = r \quad \
+ \forall r \in R$ entonces se le denomina anillo con uno, y se denota así $1 \in R$ . En este trabajo, solo se considerarán anillos con uno. \\
+ Por otro lado, un anillo $(R,+,\cdot)$ se llama conmutativo si cumple que:  $ a\cdot b = b \cdot a \ \forall a,b \in R $, en caso contrarío será un anillo no conmutativo.
+
+%\begin{ejemplo}
+%	El conjunto de los enteros $\mathbb{Z}$ es un anillo conmutativo con 1, con la suma y producto usuales.
+%\end{ejemplo}
+\begin{ejemplo}
+	El conjunto de las matrices de $n\times n$, denotado de la siguiente manera $M_{n\times n}(K)$ , con $n\in \mathbb{N}$  y $ K$ un campo, es un anillo en $K$.
+\end{ejemplo}
+Dentro de los anillos existen objetos llamados los elementos primos. 
+
+\begin{definicion}
+	Dado un anillo $R$ conmutativo, un elemento $p \in R$ se dice que es \textit{primo} si para cualquier par de elementos $n,m \in R$ que cumplen que si $p$ divide a $(n\cdot m) \in R$ entonces se tiene que $p$ divide a $n$ o que $p$ divide a  $m$. 
+\end{definicion}
+
+Para relacionar elementos entre anillos existen los morfismos.
+
+\begin{definicion}
+	Sean $R$ y $S$ dos anillos con uno. Un \textit{morfismo} (homomorfismo) de anillos es una función $f: R \rightarrow S$ tal que para cualesquiera $n,m \in R$ se cumplen que:
+	\begin{enumerate}
+		\item $f(n+m) = f(n) + f(m)$
+		\item $f(n\cdot m)=f(a)\cdot f(b)$
+		\item $f(1_R)=1_S $
+	\end{enumerate}
+	Note que $+$, $\cdot$ y $1_R$ del lado izquierdo de las igualdades son del anillo $R$, mientras $+$, $\cdot$ y $1_S$ del lado derecho son del anillo $S$.
+\end{definicion}
+
+A los morfismos que van de un anillo $R$ a el mismo anillo $R$, reciben el nombre de \textit{endomorfismos}
+
+%\begin{ejemplo}
+%	Sea $R$ un anillo, la función identidad representada por $id: R\rightarrow R$ es un endomorfismo de anillos. 
+%\end{ejemplo}
+\begin{ejemplo}
+	Si $a\in \mathbb{R}$  es cualquier número real y $\mathbb{R}[x]$ es el anillo de polinomios con coeficientes en $\mathbb{R}$, la función evaluación denotada por $ev_{a}: \mathbb{R}[x] \rightarrow \mathbb{R}$ que evalúa un polinomio $p(x)\in \mathbb{R}[x]$ en $a\in \mathbb{R}$, i.e., $ev_{a}(p(x)):= p(a)$, es morfismo de anillos. 
+\end{ejemplo}
+
+\begin{lema}
+	Si $f: R \rightarrow S$ es un morfismo de anillos, entonces:
+	\begin{enumerate}
+		\item $f(0)=0$
+		\item $f(-r)= -f(r)\;,\; \forall r\in R$
+		 
+	\end{enumerate}
+\end{lema}
+
+\begin{proof}
+	Para cualquier $r \in R$, se cumple que:
+	\begin{enumerate}
+		
+		\item Sea $f(r)\neq 0\in S$, entonces, $f(r)=f(r+0)=f(r+r-r)=f(r)+f(r-r)\;,\;\forall r\in R $, más aún, $f(r)-f(r)=0=f(r-r)=f(0)$, por lo tanto $f(0)=0$
+		\item Sea $f(0)=f(r-r)= f(r)+f(-r)=0$, y restando $f(r)$ en ambos lados se tiene que  $f(-r)= -f(r)$.
+		
+	\end{enumerate}
+\end{proof}
+
+\begin{definicion}
+	Sea $f: R \rightarrow S$  un morfismo de anillos. El \textit{núcleo} de $f$ es el siguiente conjunto: \[
+	Ker(f):=\left\{r\in R |\; f(r)=0\in S \right\} 
+	\]
+\end{definicion}
+  
+\begin{definicion}\label{def:ideal}
+	Sea $R$ un anillo. Un \textit{ideal} (bilateral) de $R$ es un subconjunto no vacío $I\subset R$ que satisface lo siguiente:
+	\begin{enumerate}
+		\item I es un subgrupo de (R,+).
+		\item Se tiene que $r \cdot x \in I \quad \forall r \in R , \forall x\in I$ . 
+	\end{enumerate} 
+\end{definicion} 
+
+Los ideales que cumplen la segunda condición de la definición anterior se les denominan \textit{ideales bilaterales}. Pero, si un ideal solo cumple que  $r\cdot x \in I ,\; \forall r \in R , \forall x\in I$ entonces se le denomina \textit{ideal izquierdo}, y si solo cumple que $x\cdot r \in I$ entonces se le denomina \textit{ideal derecho}.
+
+Existen muchos tipos de ideales en la teoría de anillos conmutativos, entre los cuales se encuentran los ideales primos.
+
+\begin{definicion}
+	Un ideal $P \subset R$, donde $R$ es un anillo conmutativo, es un \textit{ideal primo} si para cualquier $r,s \in R$, que cumpla $r\cdot s \in P$, entonces se tiene que $r\in P$ o $s \in P$.\\
+	Al conjunto de ideales primos de un anillo $R$, se le denomina el \textit{espectro} de $R$, y se denota como \textbf{spec($R$)}.
+\end{definicion}
+\begin{lema}
+	Dado un elemento primo en un anillo conmutativo, el generado de ese elemento es un ideal primo.
+\end{lema}
+\begin{proof}
+	Sea $p\in R$ un elemento primo, entonces consideremos su generado \\
+	$\langle p\rangle:= \left\{p\cdot r \mid r\in R\right\}$, y como el generado de un elemento cumple con ser subgrupo de $R$ con la suma, y además, cumple la cerradura con el producto, entonces es un ideal, pero más aún, sean $n,m \in R $ tal que $ n\cdot m \in \langle p\rangle $, entonces $n\cdot m = r_1\cdot p$ para algún $r_1\in R$, es decir, $n\cdot m \mid p $, y como $p$ es primo, y por definición de primo, se cumple que n divide a p ó m divide a 4 $n \in \langle p\rangle$ ó $m \in \langle p\rangle$, lo cual a su vez prueba que $\langle p\rangle$ es ideal primo.
+\end{proof}
+\begin{ejemplo}
+	Los ideales de la forma $p\mathbb{Z}$ del anillo $\mathbb{Z}$, donde $p$ es un elemento primo en $\mathbb{Z}$, es el ejemplo de un ideal primo.
+\end{ejemplo}
+
+Ahora veamos una definición un poco más general.
+\begin{definicion}
+	Sea $R$ un anillo no vacío, se dice que $R$ es primo si para todo $ a,b \in R$ que cumpla $aRb=0$ entonces implica que $a=0$ o que $b=0$
+\end{definicion}
+\begin{definicion}
+	Dado un anillo $R$ y un ideal propio $M\subset R$, se dice que $M$ es un \textbf{ideal máximo}, si sucede que para cualquier otro ideal $I$ de $R$ que cumpla la siguiente desigualdad: $M\subset I \subset A$, entonces se tiene que $M=I$ ó $I=R$. 
+\end{definicion}
+\cite{Zaldivar2022}
+
+
+%\begin{definicion}
+%	Un \textit{anillo} $R$ se dice que es primo si para cualquier $a,b \in R$ que cumpla $aRb=0$ %entonces implica que $a=0$ ó $b=0$
+%\end{definicion}
+%\cite{haghany2005}
+
+\newpage
+\section{Módulos}
+En este apartado se verán conceptos fundamentales de la teoría de módulos que fueron consultados en la siguiente referencia \cite{Medina2024}, empecemos por la definición de \textit{$R$-módulos}.
+
+\begin{definicion}
+	Sea un anillo $R$ y un grupo $(M,\overline{+},0)$, se dice que $M$ es un $R$-módulo izquierdo, si existe una acción: 
+	
+	 \begin{align*}
+	 	\lambda:= R \times M \rightarrow M   \\
+	 	(r,m) \mapsto rm
+	 \end{align*}
+	
+	que cumpla las siguientes condiciones:
+	\begin{enumerate}
+		\item $r(m\overline{+}n)=rm\overline{+}r n$
+		\item $(r+s)(m) = rm \overline{+} sm$
+		\item $(r*s)m=r(sm)$
+		\item $1 m=m$.
+	\end{enumerate}
+	Y se denota de las siguientes maneras: \\
+	$(M,\lambda), {}_R M, M$
+\end{definicion}
+
+\begin{ejemplo}
+	Un ejemplo de $R$-módulo muy común son los $F$-espacios vectoriales, debido a que si tomamos a nuestro campo ($F$) como el anillo ($R$), cumple con todas las propiedades anteriormente mencionadas.
+\end{ejemplo}
+
+
+\begin{definicion}
+	Sea $N$ un subconjunto de un $R$-módulo $M$, decimos que $N$ es un \textit{submódulo} de $M$ ($N \leq {}_{R}M$), si cumple las siguientes condiciones: 
+	\begin{enumerate}
+		\item $N$ es un subgrupo de $M$
+		\item $rx \in N \qquad \forall r \in R \;,\; \forall x\in N$ .
+	\end{enumerate}
+\end{definicion}
+
+\begin{definicion}
+	Sea $M$ un $R$-módulo y $N \leq M$, Se define la siguiente relación de equivalencia:\\
+	Para $a,b \in M$ se dice que $a$ y $b$ son congruentes módulo $N$ ($a \equiv b \pmod{N}$) si, y solo si $a-b\in N$.\\
+	Así para $a\in M$ se considera su clase de equivalencia (denotada $a+N$ ó $\overline{a}$) como sigue:
+	\[
+		\overline{a}=\left\{ b\in M \mid a\equiv b \pmod{N} \right\}=\left\{ b\in M \mid b=a+n \;p.a.\; n\in N \right\} = \left\{ a+n \mid n \in N\right\}
+	\]
+	Así se define el \textit{cociente} como: 
+	\[
+	M/N:= \left\{ a+N \mid a\in M\right\}
+	\]
+	Más aún podemos definir en $M/N$ las siguientes operaciones:\\
+	Sean $a+N,b+N \in M/N$ y $r\in R$:
+	\begin{align*}
+	(a+N)\hat{+}(b+N):= (a+b) + N \\
+	r(a+N):=ra+N
+	\end{align*}
+\end{definicion}
+
+Como en anillos, entre $R$-módulos hay funciones que nos ayudan a compararlos llamadas $R$-morfismos.
+
+\begin{definicion}
+	Sean $M$ y $N$ dos $R$-módulos. Una función $\varphi: M \rightarrow N$  es un \textit{$R$-morfismo} si cumple las siguientes condiciones: 
+	\begin{enumerate}
+		\item $\varphi(x+y)=\varphi(x)+\varphi(y)$
+		\item $\varphi(rx)=r\varphi(x) \qquad \forall x,y \in M  \; \text{y} \; \forall r \in R$ .
+	\end{enumerate}
+\end{definicion}	
+
+\begin{definicion}
+	A partir de un $R$-morfismo $\varphi: M \rightarrow N$ se definen los siguientes conceptos:
+	\begin{itemize}
+		\item El \textbf{núcleo} de $\varphi$, $Ker(\varphi)$:\[Ker(\varphi):= \left\{ \varphi^{-1}(\left\{0_N \right\})\right\} \leq M
+		\]
+		\item La \textbf{imagen} de $\varphi$,  $Im(\varphi)$:\[
+		Im(\phi)=\phi(M):=\left\{
+		n\in N \;|\; n=\phi(m) \quad \text{para algún} m \in M
+		\right\}
+		\]
+		\item El \textbf{conúcleo} de $\varphi$, $Coker(\varphi)$:\[
+		Coker(\varphi):= N/Im(\varphi)
+		\] 
+	\end{itemize}
+\end{definicion}
+\begin{definicion}
+	Dado $(M,\lambda)$ un $R$-módulo, donde:
+	\begin{align*}
+		\lambda:R\rightarrow End_{\mathbb{Z}}(M) \\
+		\lambda(r) \rightarrow \lambda(r)(m):=rm
+	\end{align*} 
+	Entonces al $Ker(\lambda)$ se le llamará \textit{el anulador} de $M$ y se denotara por $Ann_{R}(M)$
+\end{definicion}
+\begin{definicion}
+	Dado $(M,\lambda)$ un $R$-módulo, se dice que es fiel si y solo si $Ann_{R}(M)=0$                                                        
+\end{definicion}
+\begin{definicion}
+	Dado un submódulo $N$ de un $R$-módulo $M$ se dice que es totalmente invariante si $\varphi(N) \subseteq N \quad \forall \varphi \in End_{\mathbb{R}}(M)$
+\end{definicion}
+\begin{definicion}
+	Sea $M$ un $R$-módulo y $N\neq M$ un submódulo de $M$, se dice que N es esencial en $M$ si siempre que  $N \cap L =0$ , con $L \neq M$ se tiene que $L=0$, o equivalentemente, si $L\neq 0 $ entonces $N \cap L \neq 0$
+\end{definicion}
+\begin{definicion}
+	Dado $M$ un $R$- módulo es uniforme si $M\neq 0$ y todo submódulo de M es esencial. 
+\end{definicion}
+
+Ahora se definen los módulos generados y cogenerados.
+\begin{definicion}
+	Sea $X$ un subconjunto de un $R$-módulo $M$, entonces el generado de $X$ es el submódulo más pequeño de $M$ que contiene a $X$, y será denotado de la siguiente manera $\ell(X)$
+\end{definicion}
+\begin{definicion}
+	Un $R$-módulo $M$ es finitamente cogenerado (f.c) si para toda familia $\{A_i\}_{i\in I}$ de submódulos de $M$ tales que $\bigcap_{i\in I} A_i = 0$, entonces existe $I_{0} \subset I$ finito tal que $\bigcap_{i\in I_{0}} |A_i = 0$
+\end{definicion}
+
+%\section{Topología}
+%
+%En esta sección veremos algunos conceptos básicos de la topología.
+%\begin{definicion}
+%	Una \textbf{Topología} sobre un un conjunto X es una colección S de subconjuntos de X que cumple las siguientes propiedades: 
+%	\begin{enumerate}
+%		\item El conjunto vacio y el total están en S, i.e., $\emptyset , X \in S$
+%		\item La unión de los elementos de cualquier subcolección de S, está en S.
+%		\item La intersección de cualquier subcolección finita de S, está en S.
+%	\end{enumerate}
+%	A cualquier conjunto X con su topología S, se le llama \textbf{espacio topológico}, normalmente solo se escribe X para referirse a un espacio topológico.
+%\end{definicion}
+%Es de interés también definir el concepto de conexidad.
+%\begin{definicion}
+%	Sea X un espacio topológico. Una \textbf{separación} de X es un par de abiertos $\mathscr{U}, \mathscr{V}$ disjuntos, no vacíos de X cuya unión es X. El espacio X se dice que es \textbf{conexo} si no existe una separación para X. 
+%\end{definicion}
+%Otro concepto necesario es el cubrimiento de un espacio topológico X.
+%\begin{definicion}
+%	Una colección $\mathscr{A}$ de un espacio topológico X, se dice que es \textbf{cubrimiento} de X, si la unión de los elementos de $\mathscr{A}$ coincide con X. Se dice que $\mathscr{A}$ es un \textbf{cubrimiento abierto} de X si es un cubrimiento de X formado por abiertos de X.
+%\end{definicion}
+%Con lo anterior, vamos a definir el concepto de compacidad para un espacio topológico.
+%\begin{definicion}
+%	Un espacio topológico X se dice que es \textbf{compacto} si de cada cubrimiento abierto $\mathscr{A}$ de X podemos extraer una subcolección finita que también cubra a X.
+%\end{definicion}
+%Ahora veremos otros conceptos importantes.
+%\begin{definicion}
+%	Un espacio topológico se dice que es \textbf{Hausdorff}, si para cada par de puntos distintos $m,n$
+%	 en X, existen conjuntos abiertos, y disjuntos $\mathscr{M}, \mathscr{N}$
+%	  que contienen a $m,n$ respectivamente \cite{Munkres2000}.
+%\end{definicion}
+
+
+
+
+
+%-----------------------new page----------------------------
+
+\chapter{Análisis de definiciones de submódulos primos}
+Este capitulo está enfocado en recopilar información y propiedades sobre las distintas definiciones de lo que se considera un submódulo primo.
+
+\section{Módulos endoprimos}
+En esta sección veremos información sobre los módulos endoprimos, la cual está basada en el articulo citado a continuación \cite{haghany2005}.
+
+\begin{definicion}
+	 Un $R$-módulo derecho $(M,\lambda)$ es primo si $mRb=0$ implica $m=0$ o $Mb=0$ para algunos $m\in M \;,\; b\in R$
+\end{definicion}
+\begin{lema}
+	Sea $(M,\lambda)$ un $R$-módulo derecho entonces:
+	\begin{enumerate}
+		 \item $mRb=0$ implica $m=0$ o $Mb=0$ para algunos $m\in M \;,\; b\in R$
+		 \item Todo submódulo no cero de $M$ tienen el mismo anulador.
+	\end{enumerate} 
+\end{lema}
+\begin{proof}
+	\begin{itemize}
+		\item  [ $(1) \Rightarrow (2)$] 
+		Se prueba que todo submódulo de $M$ tiene el mismo anulador que $M$, lo cual se hace por doble contención. \\
+		Primera contención ($Ann(S) \subseteq Ann(M) $):\\
+		Sea $S$ un submódulo derecho arbitrario no cero de M y $r\in Ann(S)$, entonces existe al menos un $s\in S$ no cero, tal que  $s\cdot r=0 $, pero como S es submódulo derecho, se cumple que $s\cdot R\cdot r=0$, lo cual por la condición $1)$, se cumple que $M \cdot r=0$ , de tal manera que $r \in Ann(M)$\\
+		Segunda contención ($Ann(M) \subseteq Ann(S)$):\\
+		Sea $r\in Ann(M)$ entonces $m\cdot r=0 \; \forall m\in M$, y como $S\subseteq M$, en particular se cumple que, $s\cdot r =0 \;\forall s\in S$, lo cual indica que $r\in Ann(S)$\\
+		Así que por doble contención, se cumple que $Ann(S)=Ann(M) \;,\forall S \text{ submódulo derecho no vacío de }M$
+		\item [ $ (2) \Rightarrow (1)$]
+		Sea $m\cdot R\cdot b =0 $ para algunos $m\in M, \; b\in R$, sea $m\neq0$, tomaremos $m\cdot R:={m\cdot r \; : \; r\in R}$ entonces eso implica que existe algún $m\cdot r \in m\cdot R $ tal que $m\cdot r\cdot b = 0$, y como $m\cdot R$ es un submódulo de $M$ se cumple que $Ann(m\cdot R)=Ann(M)$, por lo que $b\in Ann(M)$, y así se cumple que $M\cdot b =0$, para el caso donde $m=0$ es trivial. \\ 
+		Y así se cumple que si $m\cdot R\cdot b =0 $ implica $m=0 $ o $M\cdot b =0$
+	\end{itemize}
+	
+\end{proof}
+
+
+\begin{proposicion}
+	Todo anillo $R$ es primo si y solo si cualquier ideal de $R$ tiene anulador izquierdo trivial, o dicho de otra manera, todo $R$-módulo $R_{R}$ es primo si y solo si cualquier submódulo $S$ de $R_{R}$ es fiel sobre el anillo de endomorfismos de $R_{R}$ ($End(R_{R}) \equiv R$)
+\end{proposicion}
+\begin{proof}
+	($\Rightarrow$) Supongamos que $R$ es un anillo primo y que el $ann(R)\neq 0$. Entonces existe algún elemento $r' \in ann(R)$ donde $r'\neq 0$ tal que cumple que $r'\cdot s \neq 0$ para todo $s\in R$.  Ahora, debido a que R es un anillo cerrado con la multiplicación, entonce el conjunto $R\cdot s := {s' \in R \mid s'=r\cdot s para s,r \in R} \subset R$, y como $r'\in ann(R)$ se cumple que $r'\cdot R \cdot s = 0$, y como R es un elemento primo, entonces eso implica que $r'=0$ lo cual genera una contradicción puesto que habíamos supuesto que $r'\neq 0$, y por otro lado, si $r'\cdot R \cdot r =0$ entonces $R\cdot r = 0$ para todo $r \in R$ lo cual implica que $R=0$ pero como habíamos supuesto que $R\neq 0$ entonces genera otra contradicción, lo cual hace que se concluya que $ann(R)=0$
+	
+	\medskip
+	
+	($\Leftarrow$) Ahora supongamos que $ann(R)=0$ y que $a\cdot R \cdot b =0$ para un anillo $R \neq 0$. Entonces como $R \neq 0$ existe al menos un elemento $a\cdot r \in R$ tal que $a\cdot r \neq 0$ para todo $r\in R$, pero como $ann(R)\neq 0$ entonces eso implica que $b=0$, si por el contrario $r\cdot b \neq 0$ por la misma razón implica que $a=0$, lo que implica que $R$ es un anillo primo 
+	
+\end{proof}
+
+Ahora vamos a introducir la definición de los módulos endoprimos.
+
+\begin{definicion}
+	Un $R$-módulo $M$ se dice que es endoprimo si y solo si cualquier submódulo $N\neq M$ no cero y totalmente invariante es fiel sobre el anillo de endomorfismos ($End(M)$)
+\end{definicion}
+
+Ahora veamos un ejemplo
+\begin{ejemplo}
+	Los módulos uniformes no singulares son módulos endoprimos
+\end{ejemplo}
+\begin{proof}
+	Sea $N$ un submódulo derecho totalmente invariante de un $R$-módulo derecho uniforme $M$, entonces $N$ es un submódulo esencial, es decir, $N\cap L \neq 0\;, \forall L\neq 0 \;,\; L\leq M$ y supongamos que $Ann(N)\neq0$ entonces existe $r\in Ann(N)$ tal que $n\cdot r=0 \; \forall n\in N$, en otras palabras $N\cdot r = 0$. Primero notemos que $\phi\in End(M)$ cumple con la propiedad de que $\phi(N)\subset N\;\forall \phi \in End(M)$, y como $N\cap L\subseteq N$ entonces existe el morfismo identidad restringido al conjunto $N\cap L$,  denotado de la siguiente manera $Id\mid{}_{N\cap L}$, y cumple la propiedad de que $Id\mid{}_{N\cap L}(N)=N\cap L$, pero como $Id\mid{}_{N\cap L}$ es un morfismo entonces se cumple que $Id\mid{}_{N\cap L}(N) \cdot r=Id\mid{}_{N\cap L}(N\cdot r) = Id\mid{}_{N\cap L}(0)= 0 = N\cap L$ lo cual no puede ser pues $N$ es un submódulo esencial de $M$ , por lo que se concluye que $Ann(N)\neq 0$, pues de lo contrario nos llevaría a la contradicción vista anteriormente, y así se llega a que $N$ debe de ser fiel sobre $End(M)$, y por ende, M es un $R$-módulo derecho endoprimo.
+\end{proof}
+
+Los módulos endoprimos y los módulos primos son dos objetos diferentes en la misma categoría de módulos, pero guardan cierta relación como lo indica la siguiente proposición: 
+
+\begin{proposicion}
+	Los módulos derechos endoprimos son módulos derechos primos sobre el anillo de endomorfismos $S=End(M_{R})$
+\end{proposicion}
+\begin{proof}
+	($\Rightarrow$) Supongamos que $M$ es un módulo derecho endoprimo... pd S es ideal primo(creo)
+	
+	($\Leftarrow$) Ahora supongamos que $M$ es un módulo derecho primo sobre $End(M_R)$
+	
+\end{proof}
+
+Existe una definición de módulo primo, dada en la siguiente referencia \cite{wisbauer1996modules}, de la cual se desprenden ciertas propiedades interesantes.
+\begin{definicion}
+Un $R$-módulo es llamado módulo primo si $R/ann_{R}(M)$ es cogenerado por cada submódulo de $M$ no vacío. 
+\end{definicion}
+Una condición que permite hacer tener mayores propiedades es la siguiente:
+\begin{adjustwidth}{2cm}{}
+	Condición *:
+	Cualquier submódulo no vacio K de M cumple que $Ann(M/K)\neq Ann(M)$
+\end{adjustwidth}
+
+
+
+
+\section{Propiedades de módulos primos }
+Este capitulo recopila información sobre los módulos primos descrita en el artículo de la siguiente referencia \cite{nguyen2009}. \\
+Para los resultados que veremos tenemos las siguientes consideraciones:\\
+\begin{itemize}
+	\item Consideraremos anillos asociativos y con identidad.
+	\item Los módulos que se usarán son unitarios y derechos 
+	\item $S=End(R_R)$
+	\item Sean $I,J \subset(End(M_R))$ y $x\subset M$ definimos: 
+	\begin{itemize}
+		\item $I(X)=\sum_{f\in I}f(X)$
+		\item $Ker(I)=\bigcap_{f\in I}Ker(f)$
+		\item $IJ:=\{ \sum_{1\leq i\leq n}x_{i}y_{i} \mid x_{i}\mid x_i \in I, y_i \in J , 1\leq i\leq n , n\in \mathbb{N} \}$
+	\end{itemize} 
+\end{itemize}
+
+\begin{definicion}
+	Dado $M$ un $R$-módulo derecho y $X$ un submódulo completamente invariante  de $M$,se dice que $X$ es un submódulo primo de $M$, si para cualquier ideal  $I$ de $S)End(M_R)$ y cualquier submódulo completamente invariante $U$ de $M_R$, si para que $I(U) \subset X$ implica que $I(M)\subset X$ o que $U\subset X$
+\end{definicion}
+
+\begin{definicion}
+	Un $R$-módulo derecho ($M_R$) es módulo primo si ${0}$ es primo en $M$. Un submódulo completamente invariante $X$ de $M$ es llamado fuertemente primo si para cualquier $a,b \in R$, si se cumple que $a\cdot b \in X $ implica que $a\in X$ o que $b\in X$
+\end{definicion}
+
+El siguiente teorema será de gran utilidad para demostrar propiedades distintas.
+
+\begin{proposicion}
+	Sea $X$ un submódulo completamente invariante de $M$ entonces las siguientes condiciones son equivalentes:
+	\begin{enumerate}
+		\item $X$ es un submódulo primo de $M$
+		\item Para cualquier ideal derecho $I$ de $S$, cualquier submódulo $U$ de $M$ si $I(U)\subset X$ entonces pasa $I(M)\subset X$ o $U\subset X$
+		\item Pra cualquier $\varphi \in S$ y cualquier submódulo completamente invariante $U$ de $M$, si $\varphi(U)\subset X$ entonces pasa que $\varphi(M)\subset X$ o $U\subset X$
+		\item Para cualquier ideal izquierdo $I $ de $S$ y subconjunto $A$ de $M$ si $IS(A)\subset X$, entonces pasa que $I(M)\subset X$ o $A\subset X$.
+		\item Para cualquier $\varphi\in S$ y cualquier $m\in M$, si $\varphi(S(m))\subset X$ entonces pasa que $\varphi(M)\subset X$ o que $m\in X$
+		\item $\frac{M}{X}$ es un submódulo primo. 
+	\end{enumerate}
+\end{proposicion}
+\begin{proof}
+	Continuara :) ...
+\end{proof}
+\subsection{Subtema}
+\subsection{Subtema}
+\section{Tema}
+\subsection{Subtema}
+\subsection{Subtema}
+
+%-----------------------new page----------------------------
+
+\chapter{Identificación de las propiedades esenciales}
+\section{Tema}
+\subsection{Subtema}
+\subsection{Subtema}
+\section{Tema}
+\subsection{Subtema}
+\subsection{Subtema}
+\section{Tema}
+\subsection{Subtema}
+\subsection{Subtema}
+
+%-----------------------new page----------------------------
+
+\chapter*{Conclusiones}
+\addcontentsline{toc}{chapter}{Conclusiones}
+
+\printbibliography
+%-----------------------new page----------------------------
+
+\chapter*{Apéndice A}
+\addcontentsline{toc}{chapter}{Apéndice A}
+
+%-----------------------new page----------------------------
+
+\end{document}

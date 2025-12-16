@@ -1,0 +1,27 @@
+\babel@toc {spanish}{}\relax 
+\contentsline {chapter}{Dedicatoria (opcional)}{I}{chapter*.1}%
+\contentsline {chapter}{Agradecimientos (opcional)}{II}{chapter*.2}%
+\contentsline {chapter}{Introducción}{1}{chapter*.6}%
+\contentsline {chapter}{\numberline {1}Preliminares}{3}{chapter.1}%
+\contentsline {section}{\numberline {1.1}Anillos}{3}{section.1.1}%
+\contentsline {section}{\numberline {1.2}Módulos}{6}{section.1.2}%
+\contentsline {chapter}{\numberline {2}Análisis de definiciones de submódulos primos}{8}{chapter.2}%
+\contentsline {section}{\numberline {2.1}Módulos endoprimos}{8}{section.2.1}%
+\contentsline {section}{\numberline {2.2}Propiedades de módulos primos }{10}{section.2.2}%
+\contentsline {subsection}{\numberline {2.2.1}Subtema}{11}{subsection.2.2.1}%
+\contentsline {subsection}{\numberline {2.2.2}Subtema}{11}{subsection.2.2.2}%
+\contentsline {section}{\numberline {2.3}Tema}{11}{section.2.3}%
+\contentsline {subsection}{\numberline {2.3.1}Subtema}{11}{subsection.2.3.1}%
+\contentsline {subsection}{\numberline {2.3.2}Subtema}{11}{subsection.2.3.2}%
+\contentsline {chapter}{\numberline {3}Identificación de las propiedades esenciales}{12}{chapter.3}%
+\contentsline {section}{\numberline {3.1}Tema}{12}{section.3.1}%
+\contentsline {subsection}{\numberline {3.1.1}Subtema}{12}{subsection.3.1.1}%
+\contentsline {subsection}{\numberline {3.1.2}Subtema}{12}{subsection.3.1.2}%
+\contentsline {section}{\numberline {3.2}Tema}{12}{section.3.2}%
+\contentsline {subsection}{\numberline {3.2.1}Subtema}{12}{subsection.3.2.1}%
+\contentsline {subsection}{\numberline {3.2.2}Subtema}{12}{subsection.3.2.2}%
+\contentsline {section}{\numberline {3.3}Tema}{12}{section.3.3}%
+\contentsline {subsection}{\numberline {3.3.1}Subtema}{12}{subsection.3.3.1}%
+\contentsline {subsection}{\numberline {3.3.2}Subtema}{12}{subsection.3.3.2}%
+\contentsline {chapter}{Conclusiones}{13}{chapter*.7}%
+\contentsline {chapter}{Apéndice A}{15}{chapter*.9}%
